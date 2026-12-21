@@ -26,7 +26,8 @@ jobs:
           fi
           brew tap chigwell/tap "$GITHUB_WORKSPACE"
           if brew help trust >/dev/null 2>&1; then
-            brew trust --formula chigwell/tap/rattlex
+            brew trust --formula chigwell/tap/rattlex chigwell/tap/rpack
           fi
-          brew install chigwell/tap/rattlex
+          brew install chigwell/tap/rattlex chigwell/tap/rpack
           brew test chigwell/tap/rattlex
+          brew test chigwell/tap/rpack
