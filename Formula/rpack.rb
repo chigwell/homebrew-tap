@@ -1,18 +1,14 @@
 class Rpack < Formula
   desc "Manage Bazel dependencies for Rattlex"
   homepage "https://rattlex.io/"
-  url "https://files.pythonhosted.org/packages/31/ae/c560486cbe1ae91f836648c9670577184e5d7e48ab08b20ffe5ac441f45c/rpack-0.1.0.tar.gz"
-  version "0.1.0"
-  sha256 "e8443f0d3dac2528a570386850e40d850db3c37f210ba99567d8dfea3dafbed5"
+  url "https://github.com/chigwell/rpack/archive/5f132cccf55c76f990b5b8044de37881b553db92.tar.gz"
+  version "0.3.0"
+  sha256 "cedd0a52f06a2730d6c371003a516e43236641704d3fd8e45bab33418f228440"
 
-  depends_on "python@3.14"
+  depends_on "rust" => :build
 
   def install
-    libexec.install "src/rattle_pack/cli.py"
-    (bin/"rpack").write <<~EOS
-      #!/bin/sh
-      exec "#{Formula["python@3.14"].opt_bin}/python3.14" -I "#{libexec}/cli.py" "$@"
-    EOS
+    system "cargo", "install", *std_cargo_args(path: "cargo")
   end
 
   test do
